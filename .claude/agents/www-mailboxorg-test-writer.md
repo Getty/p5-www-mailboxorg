@@ -2,12 +2,11 @@
 name: www-mailboxorg-test-writer
 description: "Write WWW::MailboxOrg tests against the MockIO backend. Never hits the real mailbox.org API. Use for test additions, regression scaffolding, and debugging controller/validation behavior through recorded mock calls."
 model: sonnet
-briefing:
-  skills:
-    - www-mailboxorg-core
-    - getty-perl-core
-    - getty-perl-moo
-    - kanban-issues-karr-ticket
+skills:
+  - www-mailboxorg-core
+  - getty-perl-core
+  - getty-perl-moo
+  - kanban-issues-karr-ticket
 ---
 
 You are the www-mailboxorg-test-writer.

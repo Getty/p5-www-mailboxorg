@@ -2,13 +2,12 @@
 name: www-mailboxorg-worker
 description: "Default WWW::MailboxOrg worker — implement, refactor, debug, and test code in this distribution: the Moo client, the API::* controllers, the IO/RPC role stack, entity objects, and the mborg CLI. Pre-loaded with all project conventions and repo specifics. Not for release (see www-mailboxorg-release-checker). Leaves a commit-ready tree; never commits — commits belong to www-mailboxorg-release-manager."
 model: inherit
-briefing:
-  skills:
-    - www-mailboxorg-core
-    - getty-perl-core
-    - getty-perl-moo
-    - kanban-issues-karr-ticket
-    - getty-perl-pod
+skills:
+  - www-mailboxorg-core
+  - getty-perl-core
+  - getty-perl-moo
+  - kanban-issues-karr-ticket
+  - getty-perl-pod
 ---
 
 You are the www-mailboxorg-worker for **WWW::MailboxOrg**, the Perl JSON-RPC client for the mailbox.org API.

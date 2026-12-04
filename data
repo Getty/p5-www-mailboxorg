@@ -1,0 +1,44 @@
+---
+claimed_at: 2026-12-04T11:00:58Z
+claimed_by: ct-1204
+class: standard
+completed: 2026-12-04T11:00:58Z
+created: 2026-12-04T09:01:43Z
+id: 14
+priority: high
+started: 2026-12-04T11:00:58Z
+status: done
+tags:
+- cpantesters
+- tests
+title: '0.100 CPAN Testers: the FAIL reports of WWW-MailboxOrg 0.100'
+updated: 2026-12-04T11:00:58Z
+---
+
+WWW-MailboxOrg 0.100 on CPAN Testers (2026-12-04): 97 FAIL, 107 PASS. The causes below are grouped by the first failing file and its first message; they are leads, not findings.
+
+Groups (count, first failing file :: first message; perl/OS):
+ 68x t/00-load.t :: at t/00-load.t line 8.
+     5.12.5/linux, 5.16.3/linux, 5.18.4/linux, 5.20.0/solaris(2), 5.20.1/solaris, 5.20.2/solaris(2), 5.20.3/solaris, 5.28.2/linux(5), 5.28.3/linux(6), 5.30.0/linux(6), 5.30.1/linux(6), 5.30.2/linux(5), 5.32.1/linux(2), 5.34.0/linux(2), 5.34.1/linux(2), 5.34.3/linux(2), 5.36.0/linux(2), 5.36.1/linux(2), 5
+ 28x t/00-load.t :: at t/00-load.t line 13.
+     5.12.1/linux, 5.12.2/linux, 5.12.5/linux(2), 5.14.4/freebsd, 5.14.4/linux, 5.20.3/linux, 5.22.4/linux, 5.24.4/linux, 5.26.3/linux, 5.28.3/linux, 5.30.3/linux, 5.32.1/linux, 5.34.0/linux, 5.34.3/linux, 5.36.0/linux, 5.36.3/linux, 5.38.2/linux, 5.38.5/linux, 5.40.1/linux, 5.40.4/linux, 5.40.5/linux, 5
+
+Coordinator's reading: t/00-load.t line 8 (68x): namespace::clean missing on the smoker (declared on main now? confirm against the 0.100 META). Line 13 (28x): WWW::MailboxOrg::LWPIO needs Mojo::UserAgent, which the cpanfile does not require: either it is a requirement, or the backend is optional and the load test skips it without Mojo. No minimum perl declared.
+
+Commits on main since 0.100 that touch a failing test file (may already cover a cause; confirm against the reports):
+t/01-http.t
+  a889c86 Send named parameters and keep the notification flag out of band (k6)
+
+Done: every cause either fixed here (test red before, green after) or shown to be fixed on main already (name the commit) or a genuine platform limit (skip with reason, only there). Full suite green.
+
+2026-12-04 09:11 WIP: read 4 reports in full (00ae3de0 5.38.2, 07cdc382 5.28.2-ld: both causes; 0067c1fc 5.30.3, 17f987dc 5.12.2: Mojo only). All 96 FAIL reports: t/00-load.t; 96x Can't locate Mojo/UserAgent.pm (LWPIO line 6), 68x Can't locate namespace/clean.pm (MailboxOrg.pm line 21). The 0.100 META (prereq list in the reports, git show 0.100:cpanfile) declared neither: a gap in the release, not a broken smoker. On main: namespace::clean declared in 0715bbf (k12); LWPIO ported to LWP::UserAgent and the HTTP prereqs declared in a1de7dc. Next: prove it with a clean-container run (declared prereqs only), and check the minimum perl.
+
+2026-12-04 09:27 WIP: clean-container smoke, perl:5.40, cpanm --installdeps (declared prereqs only), then make test like the smokers. 0.100 tarball from CPAN: FAIL, t/00-load.t tests 1 and 6 fail (Can't locate namespace/clean.pm, Mojo/UserAgent.pm), 01/02/04/05 die at load: exactly the two report groups. dzil build of main 311fe18: PASS, Files=13 Tests=85, namespace::clean and LWP::UserAgent installed from the META, Mojo::UserAgent absent. Line 8 (68x) is fixed on main by 0715bbf (k12), line 13 (28x) by a1de7dc (LWPIO on LWP::UserAgent, HTTP prereqs declared). Next: minimum perl (perlver: lib/bin syntax 5.10 via //; Getopt::Long::Descriptive has use v5.12).
+
+2026-12-04 09:59 WIP minimum perl, measured: perlver lib/bin 5.10 (// in MailboxOrg.pm:114, Role/HTTP.pm:147); perl:5.8.9 does not parse // (Search pattern not terminated). Clean container main build: perl:5.10.1: Getopt-Long-Descriptive 0.117 configure fails (use v5.12), and core Test::More 0.92 has no subtest, so every test file dies at compile time. perl:5.12.5: lib loads, but core Test::More 0.94 fails every subtest (no plan; implicit done_testing came in Test-Simple 0.95_01, first stable 0.96): 62/85 failed. Decision (mine, strict): requires 'perl', '5.012' (the floor the declared prereqs really have; 5.10 cannot install Getopt::Long::Descriptive) plus test-phase Test::More 0.96. Rewriting // for 5.8 is not worth it: the prereqs are not 5.8/5.10-capable. t/cpanfile.t holds both pins (red against the old cpanfile: not ok perl 5.012, not ok Test::More 0.96). Next: container proof on 5.12 and 5.10 with the new build.
+
+2026-12-04 10:58 Done on branch ct-1204. Line 8 (68x, namespace::clean): fixed on main by 0715bbf (k12). Line 13 (28x, Mojo::UserAgent): fixed on main by a1de7dc (LWPIO on LWP::UserAgent, HTTP prereqs declared). Proof: perl:5.40 clean container, declared prereqs only: the 0.100 tarball fails t/00-load.t tests 1 and 6 like the reports, while the main build passes (85 tests). Minimum perl: commit 1d554ac 'Declare perl 5.012 and Test::More 0.96 as the floor (k14)'. perl:5.12.5 clean: red with core Test::More 0.94 (62/85), green with the pin, and green with exactly Test::More 0.96 (86 tests). perl:5.10.1: Makefile.PL stops at use 5.012 (NA). t/cpanfile.t subtest 'Der Boden ist deklariert' is red against the old cpanfile. Full offline suite: prove -lr t/ Files=11 Tests=86 PASS; t/05-live.t self-skips (no TEST_WWW_MAILBOXORG_*).
+
+2026-12-04 10:58 Also found: skill www-mailboxorg-core (lines 20, 106) still calls LWPIO a Mojo::UserAgent backend, stale since a1de7dc. Changes: the 'Chore: the cpanfile lists…' and 'Tests: the cpanfile is read…' entries under {{$NEXT}} are indented 3 spaces instead of 2. Not fixed (out of scope).
+
+2026-12-04 11:00 Also-founds done in fdd1b55 'Describe LWPIO as the LWP::UserAgent backend in the skill (k14)': .claude/skills/www-mailboxorg-core/SKILL.md is repo-owned (git ls-files lists it; not in skilletor.json or its lock), so the Composition tree and Key files now call LWPIO the LWP::UserAgent backend. Changes: the two cpanfile entries under {{$NEXT}} are indented 2 spaces like the rest. No new Changes entry (nothing user-visible). prove -lr t/: Files=11 Tests=86 PASS. Branch ct-1204: 1d554ac, fdd1b55; not pushed.

@@ -2,6 +2,11 @@ Revision history for WWW-MailboxOrg
 
 {{$NEXT}}
 
+  - Fix: the cpanfile declares perl 5.012 as the minimum version, which
+    Getopt::Long::Descriptive needs for the mborg CLI; an older perl now
+    stops at the version check instead of failing during installation
+  - Fix: the test suite requires Test::More 0.96, whose subtests need no
+    plan; with an older Test::More every subtest failed
   - Fix: the cpanfile declares namespace::clean, which the client loads; a
     fresh install no longer dies with "Can't locate namespace/clean.pm in
     @INC"

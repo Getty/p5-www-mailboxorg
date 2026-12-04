@@ -16,6 +16,7 @@ plan skip_all => 'cpanfile is not part of the distribution' unless $cpanfile->is
 
 my %requires;
 my @runtime_order;
+my $perl;
 my $phase = 'runtime';
 
 for my $line ( $cpanfile->lines ) {
@@ -24,8 +25,12 @@ for my $line ( $cpanfile->lines ) {
         $phase = $1;
         next;
     }
-    next unless $line =~ /^\s*requires\s+'([^']+)'\s*(?:=>\s*'([^']*)')?\s*;/;
+    next unless $line =~ /^\s*requires\s+'([^']+)'\s*(?:(?:=>|,)\s*'([^']*)')?\s*;/;
     my ( $module, $version ) = ( $1, $2 );
+    if ( $module eq 'perl' ) {
+        $perl = $version;
+        next;
+    }
     $requires{$phase}{$module} = defined $version ? $version : '';
     push @runtime_order, $module if $phase eq 'runtime';
 }
@@ -81,6 +86,14 @@ subtest 'Die Mindestversionen bleiben gepinnt' => sub {
   is( $requires{runtime}{'Type::Utils'},     '1.012', 'Type::Utils bleibt bei 1.012' );
   is( $requires{runtime}{'Types::Standard'}, '1.012', 'Types::Standard bleibt bei 1.012' );
   is( $requires{develop}{'Dist::Zilla'},     '6.017', 'Dist::Zilla bleibt bei 6.017' );
+};
+
+# Der Boden der Distribution: Getopt::Long::Descriptive, das mborg lädt,
+# verlangt perl 5.12, und die Subtests ohne Plan brauchen Test::More 0.96 -
+# mit dem Test::More von perl 5.12 (0.94) scheitert jeder von ihnen.
+subtest 'Der Boden ist deklariert' => sub {
+  is( $perl,                         '5.012', 'perl bleibt bei 5.012' );
+  is( $requires{test}{'Test::More'}, '0.96',  'Test::More bleibt bei 0.96' );
 };
 
 subtest 'Die Test-Phase trägt ihre Prerequisites' => sub {

@@ -3,6 +3,8 @@
 use strict;
 use warnings;
 
+requires 'perl', '5.012';
+
 requires 'Carp';
 requires 'File::HomeDir';
 requires 'Getopt::Long::Descriptive';
@@ -23,7 +25,7 @@ requires 'Types::Standard' => '1.012';
 
 on test => sub {
     requires 'Test::Exception';
-    requires 'Test::More';
+    requires 'Test::More' => '0.96';
 };
 
 on develop => sub {

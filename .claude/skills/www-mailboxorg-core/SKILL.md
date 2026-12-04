@@ -17,7 +17,7 @@ only the domain shape those skills do not carry.
 WWW::MailboxOrg (Moo client, with Role::HTTP)
 ├── Role::HTTP → Role::RPC       JSON-RPC over the IO backend
 │   └── Role::IO                 pluggable transport
-│       ├── LWPIO                Mojo::UserAgent sync backend (production)
+│       ├── LWPIO                LWP::UserAgent sync backend (production)
 │       └── MockIO (t/lib)       records calls, returns canned responses (tests)
 ├── API::* controllers           one per API namespace, each with Role::API
 └── Entity::Account, Entity::Domain
@@ -103,7 +103,7 @@ Credentials come from `WWW_MAILBOXORG_*` env vars or a config file
 
 - `lib/WWW/MailboxOrg.pm` — client: attributes, env fallback, login/logout, controller accessors
 - `lib/WWW/MailboxOrg/Role/HTTP.pm`, `Role/RPC.pm`, `Role/IO.pm` — transport stack
-- `lib/WWW/MailboxOrg/LWPIO.pm` — production Mojo::UserAgent backend
+- `lib/WWW/MailboxOrg/LWPIO.pm` — production LWP::UserAgent backend
 - `lib/WWW/MailboxOrg/Role/API.pm` — shared `_rpc` for controllers
 - `lib/WWW/MailboxOrg/API/*.pm` — one controller per namespace
 - `lib/WWW/MailboxOrg/Types.pm` — custom type constraints (`EmailAddress`, …)

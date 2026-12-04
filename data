@@ -1,0 +1,21 @@
+{"action":"handoff","agent":"k12-mailboxorg","detail":"review","task_id":12,"ts":"2026-10-20T16:17:47Z"}
+{"action":"edit","agent":"k12-mailboxorg","detail":"review","task_id":12,"ts":"2026-10-20T16:20:34Z"}
+{"action":"move","agent":"k12-mailboxorg","detail":"done","task_id":12,"ts":"2026-10-20T16:20:39Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"todo","task_id":13,"ts":"2026-10-20T16:36:32Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":13,"ts":"2026-10-20T16:59:06Z"}
+{"action":"move","agent":"k13-mailboxorg","detail":"in-progress","task_id":13,"ts":"2026-10-20T17:04:43Z"}
+{"action":"edit","agent":"k13-mailboxorg","detail":"in-progress","task_id":13,"ts":"2026-10-20T17:07:17Z"}
+{"action":"handoff","agent":"k13-mailboxorg","detail":"review","task_id":13,"ts":"2026-10-20T17:07:25Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"review","task_id":13,"ts":"2026-10-20T17:07:51Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"review","task_id":13,"ts":"2026-10-20T17:07:56Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":13,"ts":"2026-10-20T17:08:01Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"todo","task_id":14,"ts":"2026-12-04T09:01:43Z"}
+{"action":"move","agent":"ct-1204","detail":"in-progress","task_id":14,"ts":"2026-12-04T09:09:23Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":14,"ts":"2026-12-04T09:11:38Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":14,"ts":"2026-12-04T09:27:28Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":14,"ts":"2026-12-04T09:59:20Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":14,"ts":"2026-12-04T10:58:11Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":14,"ts":"2026-12-04T10:58:18Z"}
+{"action":"move","agent":"ct-1204","detail":"review","task_id":14,"ts":"2026-12-04T10:58:23Z"}
+{"action":"edit","agent":"ct-1204","detail":"review","task_id":14,"ts":"2026-12-04T11:00:21Z"}
+{"action":"move","agent":"ct-1204","detail":"done","task_id":14,"ts":"2026-12-04T11:00:58Z"}

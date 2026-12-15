@@ -93,8 +93,9 @@ sub _set_auth_header {
 
     $api->login;
 
-Authenticate with username/password and store session token.
-Called automatically when needed, but can be called explicitly.
+Authenticate with username/password and store the session token.
+Must be called before any other API call, unless a L</token> is already set.
+Croaks when the API returns no session.
 
 =cut
 
@@ -340,6 +341,6 @@ existing session instead of calling L</login>.
 
 L<https://api.mailbox.org/v1/doc/methods/index.html> - Mailbox.org API docs
 
-L<bin/mborg> - Command-line interface
+L<mborg> - Command-line interface
 
 =cut

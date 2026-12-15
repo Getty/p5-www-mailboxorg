@@ -12,9 +12,19 @@ sub new {
     return bless { %args }, $class;
 }
 
+sub token { return $_[0]{token} }
+
+sub login {
+    my ($self) = @_;
+    $self->{token} = 'stub-session';
+    return { session => $self->{token} };
+}
+
 sub account { return $_[0] }
 
 sub list {
+    my ($self) = @_;
+    die "Mailbox.org API error: not authenticated\n" if !$self->{token};
     return {
         accounts => [
             { account => 'user@example.com', active => 1 },

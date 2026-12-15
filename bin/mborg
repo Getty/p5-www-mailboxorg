@@ -103,6 +103,10 @@ if ( !$api_options{user} || !$api_options{password} ) {
 
 my $api = WWW::MailboxOrg->new(%api_options);
 
+# Every mborg run is its own process: a command that talks to the API needs
+# its own session, which the client closes again when the process ends.
+$api->login if $command ne 'login' && $command ne 'logout' && !$api->token;
+
 sub pp {
     my @args = @_;
     shift if @args && ref $args[0] eq 'WWW::MailboxOrg';
@@ -882,6 +886,8 @@ mborg - Command-line interface for L<WWW::MailboxOrg>
 
 B<mborg> is the command-line interface for L<WWW::MailboxOrg>.
 It provides access to all Mailbox.org API endpoints via subcommands.
+Every command except C<login> and C<logout> opens its own session and ends it
+when the command is done.
 
 Credentials can be provided via:
 

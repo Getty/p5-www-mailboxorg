@@ -28,4 +28,10 @@ subtest 'pp gibt das API-Ergebnis als JSON aus' => sub {
     );
 };
 
+subtest 'ein Befehl meldet sich vor dem API-Aufruf an' => sub {
+    my $output = qx{$^X -It/stub -Ilib $script --user=$user --password=secret account list 2>&1};
+    is( $?, 0, 'account list ohne vorheriges login laeuft durch' ) or diag $output;
+    unlike( $output, qr/not authenticated/, 'der Aufruf geht mit Session raus' );
+};
+
 done_testing;

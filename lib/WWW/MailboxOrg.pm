@@ -134,7 +134,7 @@ sub logout {
 
 sub DEMOLISH {
     my ($self, $in_global_destruction) = @_;
-    return if $in_global_destruction || ${^GLOBAL_PHASE} eq 'DESTRUCT';
+    return if $in_global_destruction;
     $self->logout if $self->token;
 }
 

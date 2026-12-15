@@ -45,7 +45,6 @@ my @expected_runtime = qw(
   LWP::Protocol::https
   LWP::UserAgent
   Moo
-  MooX::Singleton
   namespace::clean
   Params::ValidationCompiler
   Path::Tiny

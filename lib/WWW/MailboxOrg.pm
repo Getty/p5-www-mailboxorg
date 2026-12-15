@@ -120,7 +120,8 @@ sub login {
     $api->logout;
 
 End the current session.
-Called automatically on object destruction if a token is set.
+Called on object destruction if a token is set, except during global
+destruction, when the HTTP backend is already gone.
 
 =cut
 
@@ -132,7 +133,8 @@ sub logout {
 }
 
 sub DEMOLISH {
-    my ($self) = @_;
+    my ($self, $in_global_destruction) = @_;
+    return if $in_global_destruction || ${^GLOBAL_PHASE} eq 'DESTRUCT';
     $self->logout if $self->token;
 }
 

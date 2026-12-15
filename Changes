@@ -4,7 +4,11 @@ Revision history for WWW-MailboxOrg
 
   - Fix: the mborg CLI logs in before every command that talks to the API
     and ends the session when the command is done; before, each command
-    went out without a session and the API refused it
+    went out without a session and the API refused it; the session ends
+    also when the command fails, and the exit status stays the command's
+  - Fix: the client no longer tries to end its session during global
+    destruction, where the HTTP backend is already gone and the attempt
+    only printed a warning
   - Chore: the cpanfile no longer requires MooX::Singleton, which no module
     loads
   - Docs: the login POD no longer claims the client logs in by itself, and

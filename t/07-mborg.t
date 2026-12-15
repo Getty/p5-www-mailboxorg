@@ -34,4 +34,33 @@ subtest 'ein Befehl meldet sich vor dem API-Aufruf an' => sub {
     unlike( $output, qr/not authenticated/, 'der Aufruf geht mit Session raus' );
 };
 
+subtest 'die Session endet mit dem Befehl, ohne Warnung' => sub {
+    my $log = "t/07-mborg.calls.$$";
+    my $cmd = "MBORG_CALL_LOG=$log $^X -It/lib -MMborgFakeIO -Ilib $script --user=$user --password=secret account list 2>&1";
+
+    unlink $log;
+    my $output = qx{$cmd};
+    is( $?, 0, 'account list laeuft durch' ) or diag $output;
+    is( _calls($log), 'auth account.list deauth', 'auth, Aufruf, dann deauth an das Backend' );
+    unlike( $output, qr/global destruction|in cleanup/, 'keine Warnung auf stderr' );
+
+    unlink $log;
+    $output = qx{MBORG_FAIL=1 $cmd};
+    isnt( $?, 0, 'ein fehlgeschlagener Befehl behaelt seinen Fehlerstatus' );
+    is( _calls($log), 'auth account.list deauth', 'auch nach dem Fehler geht deauth raus' );
+    unlike( $output, qr/global destruction|in cleanup/, 'keine Warnung auf stderr' );
+
+    unlink $log;
+    $output = qx{MBORG_CALL_LOG=$log $^X -It/lib -MMborgFakeIO -Ilib $script --user=$user --password=secret logout 2>&1};
+    unlike( $output, qr/global destruction|in cleanup/, 'logout ohne Warnung' );
+    unlink $log;
+};
+
+sub _calls {
+    my ($file) = @_;
+    open my $fh, '<', $file or return "(kein Log: $!)";
+    chomp( my @m = <$fh> );
+    return join ' ', @m;
+}
+
 done_testing;

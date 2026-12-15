@@ -20,6 +20,12 @@ sub login {
     return { session => $self->{token} };
 }
 
+sub logout {
+    my ($self) = @_;
+    delete $self->{token};
+    return;
+}
+
 sub account { return $_[0] }
 
 sub list {

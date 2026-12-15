@@ -518,6 +518,9 @@ sub parse_kv {
 # Dispatch
 # ─────────────────────────────────────────────────────────────────────────
 
+# The command's own error is kept until the session is ended: the process
+# exits with the command's status, and the session never outlives it.
+my $dispatched = eval {
 if ( $command eq 'login' ) {
     print "Logging in...\n" if $opt->verbose;
     my $result = $api->login;
@@ -808,6 +811,17 @@ else {
     die "Unknown command: $command. Available: login, logout, account, domain, mail, mailinglist, blacklist, spamprotect, videochat, backup, invoice, passwordreset, validate, utils, system\n";
 }
 
+1;
+};
+my $dispatch_error = $@;
+
+if ( $command ne 'login' && $command ne 'logout' && $api->token ) {
+    eval { $api->logout; 1 }
+        or warn "Could not end the session: $@";
+}
+
+die $dispatch_error if !$dispatched;
+
 __END__
 
 =head1 NAME
@@ -887,7 +901,8 @@ mborg - Command-line interface for L<WWW::MailboxOrg>
 B<mborg> is the command-line interface for L<WWW::MailboxOrg>.
 It provides access to all Mailbox.org API endpoints via subcommands.
 Every command except C<login> and C<logout> opens its own session and ends it
-when the command is done.
+when the command is done, also when the command fails; the exit status stays
+that of the command.
 
 Credentials can be provided via:
 

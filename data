@@ -1,0 +1,13 @@
+---
+class: standard
+created: 2026-12-15T07:05:39Z
+id: 16
+priority: medium
+status: backlog
+tags:
+- decision
+title: mborg login session and token without user/password
+updated: 2026-12-15T07:05:39Z
+---
+
+Decision for Getty, from the release check. (1) `mborg login` prints a session id; the session is meant to end at process exit, so the output is of no use. Options: keep the session alive (clear_token before exit) so it can be reused through WWW_MAILBOXORG_TOKEN, or make login a credential check without printing a session. (2) With WWW_MAILBOXORG_TOKEN set, the library (lib/WWW/MailboxOrg.pm user/password required) and mborg still require user and password. Options: make them optional when a token is given, or document that they stay required. Proposal: keep the session alive and make user/password optional with a token.

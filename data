@@ -1,0 +1,26 @@
+---
+class: standard
+completed: 2026-12-15T07:05:31Z
+created: 2026-12-15T04:59:05Z
+id: 15
+priority: high
+started: 2026-12-15T05:00:08Z
+status: done
+tags:
+- release
+- pod
+- deps
+title: 'Release check: POD, prerequisites, minimum perl, dist setup, Changes, CPAN
+  Testers'
+updated: 2026-12-15T07:05:31Z
+---
+
+Before the next release: check the whole distribution against the current house standards — POD of every module, README.md, cpanfile requires/test requires against what lib/ and t/ really load, the minimum perl against the code and the floors of the deps, dist.ini and agent setup per the current bundle, Changes under {{$NEXT}} covering every user-visible change since the last release, CPAN Testers reports handled.
+
+2026-12-15 05:06 relcheck: b0618ba mborg logs in before API commands (CLI sent every command without session; test red before, green after); bc39b02 MooX::Singleton dropped (unused, cpanfile.t red before). Housecheck: clean. Release state: tag 0.100 exists, repo version 0.101, NEXT 14 entries. CPAN Testers: 0.001/0.002/0.100 fails sampled (0.100 on 5.20-5.42, linux/openbsd/solaris): 'Can't locate namespace/clean.pm' and 'Can't locate Mojo/UserAgent.pm' - both fixed in lib/cpanfile since (k12, LWPIO port); no other fail class found in sample of 5. Not run: dzil build (loadguard refused, machine load ~25) - release-manager should run it. Notes: (1) mborg login prints the session, then the client's DEMOLISH ends it on exit, so the printed session is already dead - login is only a credential check; needs a decision (keep session? print token for WWW_MAILBOXORG_TOKEN?). (2) mborg demands user+password even when WWW_MAILBOXORG_TOKEN is set. Also found: none outside card scope.
+
+2026-12-15 05:08 Smoke (requires only, fresh perl, main state before my 2 commits): perl 5.12 PASS, 5.40 PASS. Commits: b0618ba, bc39b02.
+
+relcheck branch ready for review
+
+2026-12-15 06:59 Rework: mborg ends the session after the command (also on failure), DEMOLISH silent in global destruction, test sees deauth via real client with fake IO

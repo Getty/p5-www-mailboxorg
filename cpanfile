@@ -9,7 +9,7 @@ requires 'Carp';
 requires 'File::HomeDir';
 requires 'Getopt::Long::Descriptive';
 requires 'HTTP::Request';
-requires 'JSON::MaybeXS';
+requires 'JSON::MaybeXS' => '1.004000';
 requires 'Log::Any';
 requires 'LWP::Protocol::https';
 requires 'LWP::UserAgent';

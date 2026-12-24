@@ -2,6 +2,7 @@ Revision history for WWW-MailboxOrg
 
 {{$NEXT}}
 
+  - Chore: Requires JSON::MaybeXS 1.004000
   - Security: no HTTP redirect is followed, also by a handed in user agent; a
     3xx answer is an error naming the status and the origin of the target. In
     0.100 environment settings could make a redirect take the session header

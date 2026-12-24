@@ -21,6 +21,7 @@ requires 'Pod::Usage';
 requires 'Type::Library' => '1.012';
 requires 'Type::Utils' => '1.012';
 requires 'Types::Standard' => '1.012';
+requires 'URI';
 
 on test => sub {
     requires 'Test::Exception';

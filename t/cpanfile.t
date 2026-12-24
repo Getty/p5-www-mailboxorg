@@ -52,6 +52,7 @@ my @expected_runtime = qw(
   Type::Library
   Type::Utils
   Types::Standard
+  URI
 );
 
 # Die cpanfile sortiert case-insensitiv, sonst stuende LWP::Protocol::https

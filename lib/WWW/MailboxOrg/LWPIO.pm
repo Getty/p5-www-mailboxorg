@@ -10,6 +10,7 @@ use HTTP::Request;
 use WWW::MailboxOrg::JSONRPCRequest;
 use WWW::MailboxOrg::JSONRPCResponse;
 use JSON::MaybeXS qw(decode_json encode_json);
+use URI;
 
 with 'WWW::MailboxOrg::Role::IO';
 
@@ -42,7 +43,8 @@ has ua => (
     builder => sub {
         my ($self) = @_;
         LWP::UserAgent->new(
-            timeout => $self->timeout,
+            timeout      => $self->timeout,
+            max_redirect => 0,
         );
     },
 );
@@ -63,7 +65,25 @@ sub call {
 
     $http_req->content(encode_json($req->to_hash));
 
-    my $res = $self->ua->request($http_req);
+    my $ua  = $self->ua;
+    my $res = do {
+        # Session header and password are for base_url alone: no redirect is
+        # followed, also by a handed in ua that would redirect a POST.
+        local $ua->{max_redirect} = 0;
+        $ua->request($http_req);
+    };
+
+    if ( $res->code =~ /\A3/ ) {
+        return WWW::MailboxOrg::JSONRPCResponse->new(
+            error => {
+                code    => -32300,
+                message => $res->status_line
+                    . ': redirect not followed, target origin '
+                    . $self->_redirect_origin( $res, $req->url ),
+            },
+            id => $req->id,
+        );
+    }
 
     if (!$res->is_success) {
         return WWW::MailboxOrg::JSONRPCResponse->new(
@@ -95,7 +115,24 @@ sub call {
 Execute a L<WWW::MailboxOrg::JSONRPCRequest> via LWP::UserAgent and return a
 L<WWW::MailboxOrg::JSONRPCResponse>.
 
+A redirect is never followed, also not by a handed in C<ua>, whose settings
+stay as they are: the request carries the session or the password. The result
+is a transport error naming the status and the origin (scheme, host, port) of
+the target.
+
 =cut
+
+# Scheme, host and port of the Location header - nothing else of it goes into
+# the error message.
+sub _redirect_origin {
+    my ( $self, $res, $url ) = @_;
+    my $location = $res->header('Location');
+    return 'unknown' unless defined $location;
+    my $target = URI->new_abs( $location, $url );
+    return 'unknown' unless $target->scheme && $target->can('authority') && $target->authority;
+    ( my $authority = $target->authority ) =~ s/\A.*\@//;
+    return $target->scheme . '://' . $authority;
+}
 
 1;
 

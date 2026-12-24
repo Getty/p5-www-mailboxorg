@@ -2,6 +2,11 @@ Revision history for WWW-MailboxOrg
 
 {{$NEXT}}
 
+  - Security: no HTTP redirect is followed, also by a handed in user agent; a
+    3xx answer is an error naming the status and the origin of the target. In
+    0.100 environment settings could make a redirect take the session header
+    and the login with the password to the target
+  - Chore: the cpanfile names URI
   - Fix: the mborg CLI logs in before every command that talks to the API
     and ends the session when the command is done; before, each command
     went out without a session and the API refused it; the session ends
